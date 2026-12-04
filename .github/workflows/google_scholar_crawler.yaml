@@ -1,29 +1,50 @@
 name: Get Citation Data
 
-on: 
- page_build: 
- schedule:
-  - cron:  '0 8 * * *'
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 8 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: google-scholar-stats
+  cancel-in-progress: false
 
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-    - uses: actions/checkout@v2
-    - name: Install Reqs
-      run: |
-        sudo apt-get install python3-setuptools
-    - name: Run
-      run: |
-        cd ./google_scholar_crawler
-        pip3 install -r requirements.txt
-        python3 main.py
-        cd ./results
-        git init
-        git config --local user.name "${GITHUB_ACTOR}"
-        export remote_repo="https://${GITHUB_ACTOR}:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
-        git add *.json
-        git commit -m "Updated Citation Data"
-        git push "${remote_repo}" HEAD:google-scholar-stats --force
-      env: 
-        GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: google_scholar_crawler/requirements.txt
+      - name: Install Scholar crawler
+        run: python -m pip install -r google_scholar_crawler/requirements.txt
+      - name: Fetch and validate citation data
+        run: python google_scholar_crawler/main.py --output-dir "$RUNNER_TEMP/scholar-results"
+        env:
+          GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+      - name: Publish a validated snapshot
+        shell: bash
+        run: |
+          stats_branch=google-scholar-stats
+          branch_ref="refs/heads/$stats_branch"
+          remote_head="$(git ls-remote --heads origin "$branch_ref")"
+          if [[ -n "$remote_head" ]]; then
+            git fetch --no-tags origin "$branch_ref"
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan "$stats_branch"
+          fi
+          cp "$RUNNER_TEMP/scholar-results/"*.json .
+          git add gs_data.json gs_data_shieldsio.json
+          git diff --staged --quiet && exit 0
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Update Google Scholar citation data'
+          git push origin "HEAD:$branch_ref"

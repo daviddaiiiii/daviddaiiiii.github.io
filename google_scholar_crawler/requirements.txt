@@ -1,2 +1,3 @@
-jsonpickle==1.4.2
+# scholarly imports the v1 bibtexparser.bibdatabase module.
+bibtexparser==1.4.4
 scholarly==1.5.1

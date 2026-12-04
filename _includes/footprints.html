@@ -1,0 +1,64 @@
+<section class="footprints" aria-labelledby="footprints">
+  <p class="eyebrow">World explorer</p>
+  <h2 id="footprints">Around the world</h2>
+  <div class="footprint-grid">
+    <div class="fp-stage" hidden>
+      <p class="fp-atlas" aria-hidden="true">FIELD NOTES <span>01 / EARTH</span></p>
+      <canvas tabindex="0" aria-label="Interactive globe. Drag or use the arrow keys to rotate. All locations are also listed." aria-describedby="fp-help"></canvas>
+      <div class="fp-pins" aria-hidden="true"></div>
+      <div class="fp-regions" role="group" aria-label="Globe viewpoints">
+        <button type="button" data-view="102,32">Asia</button><button type="button" data-view="13,46">Europe</button><button type="button" data-view="-80,20">Americas</button>
+      </div>
+      <p id="fp-help">Drag to rotate · Select a marker or a place</p>
+    </div>
+    <div class="fp-panel">
+      <div class="fp-filters" role="group" aria-label="Filter locations" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="visit" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 7c0 4-5.5 8.5-5.5 8.5S4.5 11 4.5 7a5.5 5.5 0 1 1 11 0Z"/><circle cx="10" cy="7" r="1.55"/></svg>Visited <small>17</small></button>
+        <button type="button" data-filter="home" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.6 9 7.4-6.4L17.4 9M5 7.2v9.5h10V7.2M8.2 16.7v-5h3.6v5"/></svg>Lived <small>7</small></button>
+        <button type="button" data-filter="talk" aria-pressed="false"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="6" height="10" rx="3"/><path d="M4.5 9a5.5 5.5 0 0 0 11 0M10 14.7v3M7 18h6"/></svg>Events <small>10</small></button>
+      </div>
+      <div class="fp-detail" aria-live="polite" hidden></div>
+      <div class="fp-directory">
+<section class="fp-group" data-group="visit"><h3>Countries visited for more than three days</h3><ul>
+<li data-location data-lat="47.6" data-lon="14.2" data-kind="visit"><span class="fp-name">Austria</span> <small>Country-level marker</small></li>
+<li data-location data-lat="57" data-lon="-106" data-kind="visit"><span class="fp-name">Canada</span> <small>Country-level marker</small></li>
+<li data-location data-lat="35.5" data-lon="103.4" data-kind="visit"><span class="fp-name">China</span> <small>Country-level marker</small></li>
+<li data-location data-lat="56.05" data-lon="9.1" data-kind="visit"><span class="fp-name">Denmark</span> <small>Country-level marker</small></li>
+<li data-location data-lat="46.6" data-lon="2.5" data-kind="visit"><span class="fp-name">France</span> <small>Country-level marker</small></li>
+<li data-location data-lat="51.1" data-lon="10.4" data-kind="visit"><span class="fp-name">Germany</span> <small>Country-level marker</small></li>
+<li data-location data-lat="-5.3" data-lon="114" data-kind="visit"><span class="fp-name">Indonesia</span> <small>Country-level marker</small></li>
+<li data-location data-lat="42.8" data-lon="12.5" data-kind="visit"><span class="fp-name">Italy</span> <small>Country-level marker</small></li>
+<li data-location data-lat="36.4" data-lon="138.4" data-kind="visit"><span class="fp-name">Japan</span> <small>Country-level marker</small></li>
+<li data-location data-lat="4.4" data-lon="102.2" data-kind="visit"><span class="fp-name">Malaysia</span> <small>Country-level marker</small></li>
+<li data-location data-lat="52.2" data-lon="5.55" data-kind="visit"><span class="fp-name">Netherlands</span> <small>Country-level marker</small></li>
+<li data-location data-lat="39.8" data-lon="-8.0" data-kind="visit"><span class="fp-name">Portugal</span> <small>Country-level marker</small></li>
+<li data-location data-lat="40.3" data-lon="-3.6" data-kind="visit"><span class="fp-name">Spain</span> <small>Country-level marker</small></li>
+<li data-location data-lat="62.2" data-lon="16.1" data-kind="visit"><span class="fp-name">Sweden</span> <small>Country-level marker</small></li>
+<li data-location data-lat="46.8" data-lon="8.2" data-kind="visit"><span class="fp-name">Switzerland</span> <small>Country-level marker</small></li>
+<li data-location data-lat="39.8" data-lon="-100" data-kind="visit"><span class="fp-name">United States</span> <small>Country-level marker</small></li>
+<li data-location data-lat="16.0" data-lon="107.9" data-kind="visit"><span class="fp-name">Vietnam</span> <small>Country-level marker</small></li></ul></section>
+<section class="fp-group" data-group="home"><h3>Cities lived in for more than six months</h3><ul>
+<li data-location data-lat="39.9" data-lon="116.41" data-kind="home"><span class="fp-name">Beijing</span> <small>China</small></li>
+<li data-location data-lat="51.05" data-lon="-114.07" data-kind="home"><span class="fp-name">Calgary</span> <small>Canada</small></li>
+<li data-location data-lat="30.57" data-lon="104.07" data-kind="home"><span class="fp-name">Chengdu</span> <small>China</small></li>
+<li data-location data-lat="22.58" data-lon="113.08" data-kind="home"><span class="fp-name">Jiangmen</span> <small>China</small></li>
+<li data-location data-lat="29.55" data-lon="103.76" data-kind="home"><span class="fp-name">Leshan</span> <small>China</small></li>
+<li data-location data-lat="22.54" data-lon="114.06" data-kind="home"><span class="fp-name">Shenzhen</span> <small>China</small></li>
+<li data-location data-lat="43.65" data-lon="-79.38" data-kind="home"><span class="fp-name">Toronto</span> <small>Canada</small></li></ul></section>
+<section class="fp-group" data-group="talk"><h3>Conferences and talks</h3><ul>
+<li data-location data-lat="-23.01" data-lon="-43.364" data-kind="talk"><span class="fp-name">ACM MM 2026</span> <small>Rio de Janeiro, Brazil · Nov 2026 · TIED-MedSAM2</small><a href="https://2026.acmmm.org/site/attending.html">Official event page</a></li>
+<li data-location data-lat="55.565" data-lon="12.977" data-kind="talk"><span class="fp-name">ECCV 2026</span> <small>Malmö, Sweden · Sep 2026 · RoboBench</small><a href="https://eccv.ecva.net/Conferences/2026/Venues">Official event page</a></li>
+<li data-location data-lat="59.35" data-lon="18.03" data-kind="talk"><span class="fp-name">Cell Biology at Scale 2026</span> <small>Stockholm, Sweden · Jun 2026</small><a href="https://www.scilifelab.se/event/cell-biology-at-scale-2026/">Event program</a></li>
+<li data-location data-lat="-22.977" data-lon="-43.411" data-kind="talk"><span class="fp-name">ICLR 2026</span> <small>Rio de Janeiro, Brazil · Apr 2026 · SpikeGen, SpikePingpong</small><a href="https://iclr.cc/Conferences/2026">Official event page</a></li>
+<li data-location data-lat="1.334" data-lon="103.96" data-kind="talk"><span class="fp-name">AAAI 2026</span> <small>Singapore · Jan 2026 · MoASE, MoLe-VLA</small><a href="https://aaai.org/conference/aaai/aaai-26/">Official event page</a></li>
+<li data-location data-lat="32.706" data-lon="-117.161" data-kind="talk"><span class="fp-name">NeurIPS 2025</span> <small>San Diego, USA · Dec 2025 · Orochi, UniCTokens</small><a href="https://neurips.cc/Conferences/2025">Official event page</a></li>
+<li data-location data-lat="22.6" data-lon="113.97" data-kind="talk"><span class="fp-name">The 2nd AI for Science PhD Seminar</span> <small>Shenzhen, China · Oct 2025</small><a href="https://news.pku.edu.cn/xwzh/265376c75bb14aab8ce2d652937bf202.htm">Event program</a></li>
+<li data-location data-lat="49.289" data-lon="-123.117" data-kind="talk"><span class="fp-name">ICML 2025</span> <small>Vancouver, Canada · Jul 2025 · SAN</small><a href="https://icml.cc/Conferences/2025/index.html">Official event page</a></li>
+<li data-location data-lat="49.53" data-lon="6.9" data-kind="talk"><span class="fp-name">Dagstuhl Seminar on Bioimaging AI</span> <small>Dagstuhl, Germany · Jan 2024</small><a href="https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/24042">Event program</a></li>
+<li data-location data-lat="48.832" data-lon="2.285" data-kind="talk"><span class="fp-name">ICCV 2023</span> <small>Paris, France · Oct 2023 · Continual Test-Time Adaptation Challenge</small><a href="https://iccv2023.thecvf.com/">Official event page</a></li></ul></section>
+      </div>
+    </div>
+  </div>
+  <p class="fp-credit">Country markers are approximate; event markers show the conference or talk venue. Basemap: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
+</section>

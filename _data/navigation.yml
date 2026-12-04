@@ -1,5 +1,5 @@
 main:
-  - title: "About Me"
+  - title: "About"
     url: "/#about-me"
 
   - title: "News"
@@ -17,14 +17,14 @@ main:
   - title: "Talks"
     url: "/#-talks"
 
-  - title: "Services"
+  - title: "Academic service"
     url: "/#-services"
 
   - title: "Internships"
     url: "/#-internships"
 
-  - title: "Interests"
+  - title: "Beyond research"
     url: "/#-interests"
 
-  - title: "Bond"
+  - title: "People"
     url: "/#-bond"

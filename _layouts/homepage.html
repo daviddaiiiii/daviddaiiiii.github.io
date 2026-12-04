@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.excerpt | escape }}">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.excerpt | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ '/images/profile.png' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">{% endif %}
+  <title>{{ page.title | escape }}</title>
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/homepage.css' | relative_url }}">
+  <script src="{{ '/assets/js/homepage.js' | relative_url }}" defer></script>
+  <link rel="stylesheet" href="{{ '/assets/css/footprints.css' | relative_url }}">
+  <script src="{{ '/assets/js/footprints-land.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/footprints.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a class="wordmark" href="{{ '/' | relative_url }}"><span aria-hidden="true">GD</span> Gaole Dai</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#-publications">Publications</a>
+        <a href="#-news">News</a>
+        <a href="#-talks">Talks</a>
+        <a href="#footprints">Footprints</a>
+      </nav>
+      <details class="site-menu">
+        <summary>Sections</summary>
+        <nav aria-label="All sections">
+          {% for item in site.data.navigation.main %}
+          <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+          {% endfor %}
+          <a href="#footprints">Footprints</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main class="site-content" id="main">
+    {{ content }}
+  </main>
+  <footer class="home-footer">
+    <div><strong>Gaole Dai</strong><br>AI for the life sciences · Peking University</div>
+    <a href="mailto:{{ site.author.email }}">Email</a>
+    <a href="#about-me">Back to top</a>
+    <small>Original template by <a href="https://github.com/RayeRen/acad-homepage.github.io">Raye Ren</a> and <a href="https://jxtse.github.io">Jinxiang Xie</a>.</small>
+  </footer>
+  {% include fetch_google_scholar_stats.html %}
+</body>
+</html>
