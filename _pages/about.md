@@ -21,7 +21,6 @@ redirect_from:
       <a href="{{ site.author.googlescholar }}">Google Scholar</a>
       <a href="https://github.com/{{ site.author.github }}">GitHub</a>
     </div>
-    <p id="scholar-summary" hidden><span id="total_cit"></span> citations on Google Scholar <time id="scholar-updated" hidden></time></p>
   </div>
   <figure class="portrait">
     <img src="{{ '/images/avatar.webp' | relative_url }}" width="900" height="627" alt="Portrait of Gaole Dai" fetchpriority="high">

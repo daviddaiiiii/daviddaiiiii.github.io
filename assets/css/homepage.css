@@ -149,7 +149,6 @@ h1 { font-size: clamp(3.4rem, 8vw, 7.05rem); letter-spacing: -.07em; margin: 0 0
 }
 .home-footer > div { margin-right: auto; }
 .home-footer small { flex: 1 1 100%; }
-#scholar-summary { margin-top: .85rem; color: var(--muted); font-size: .84rem; }
 @media (max-width: 790px) {
   .nav-wrap, .site-content, .home-footer { width: calc(100% - 42px); }
   .main-nav { gap: .8rem; }
@@ -175,7 +174,6 @@ h1 { font-size: clamp(3.4rem, 8vw, 7.05rem); letter-spacing: -.07em; margin: 0 0
   .blog-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-#scholar-updated::before { content: " · snapshot "; }
 
 /* Blue, coral and lavender carry over the previous homepage’s palette. */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
